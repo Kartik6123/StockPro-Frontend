@@ -1,0 +1,139 @@
+<div class="login-wrapper">
+  <mat-card class="login-card">
+    <mat-card-header>
+      <div class="login-header">
+        <h1>StockPro</h1>
+        <p>Create your account</p>
+      </div>
+    </mat-card-header>
+
+    <mat-card-content>
+      <div class="error-banner" *ngIf="error">{{ error }}</div>
+      <div class="success-banner" *ngIf="success">
+        Registration successful! <a routerLink="/login">Login now</a>
+      </div>
+
+      <form #registerForm="ngForm" (ngSubmit)="onSubmit(registerForm)" novalidate>
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Full Name</mat-label>
+          <input
+            matInput
+            [(ngModel)]="fullName"
+            name="fullName"
+            required
+            minlength="2"
+            maxlength="100"
+            #fullNameModel="ngModel"
+          />
+          <mat-error *ngIf="fullNameModel.touched && fullNameModel.errors?.['required']">
+            Full name is required
+          </mat-error>
+          <mat-error *ngIf="fullNameModel.touched && fullNameModel.errors?.['minlength']">
+            Full name must be at least 2 characters
+          </mat-error>
+          <mat-error *ngIf="fullNameModel.touched && fullNameModel.errors?.['maxlength']">
+            Full name must be at most 100 characters
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Email</mat-label>
+          <input
+            matInput
+            type="email"
+            [(ngModel)]="email"
+            name="email"
+            required
+            email
+            #emailModel="ngModel"
+          />
+          <mat-error *ngIf="emailModel.touched && emailModel.errors?.['required']">
+            Email is required
+          </mat-error>
+          <mat-error *ngIf="emailModel.touched && emailModel.errors?.['email']">
+            Enter a valid email address
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Phone</mat-label>
+          <input
+            matInput
+            [(ngModel)]="phone"
+            name="phone"
+            inputmode="numeric"
+            maxlength="10"
+            pattern="^[0-9]{10}$"
+            placeholder="10-digit phone number"
+            #phoneModel="ngModel"
+          />
+          <mat-hint>Optional, but must be exactly 10 digits if provided</mat-hint>
+          <mat-error *ngIf="phoneModel.touched && phoneModel.errors?.['pattern']">
+            Phone must be exactly 10 digits
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Password</mat-label>
+          <input
+            matInput
+            type="password"
+            [(ngModel)]="password"
+            name="password"
+            required
+            minlength="6"
+            #passwordModel="ngModel"
+          />
+          <mat-error *ngIf="passwordModel.touched && passwordModel.errors?.['required']">
+            Password is required
+          </mat-error>
+          <mat-error *ngIf="passwordModel.touched && passwordModel.errors?.['minlength']">
+            Password must be at least 6 characters
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Role</mat-label>
+          <mat-select [(ngModel)]="role" name="role" required (ngModelChange)="onRoleChange($event)" #roleModel="ngModel">
+            <mat-option value="STAFF">Staff</mat-option>
+            <mat-option value="MANAGER">Manager</mat-option>
+            <mat-option value="ADMIN">Admin</mat-option>
+          </mat-select>
+          <mat-error *ngIf="roleModel.touched && roleModel.errors?.['required']">
+            Role is required
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width" *ngIf="role === 'ADMIN'">
+          <mat-label>Admin Secret</mat-label>
+          <input
+            matInput
+            type="password"
+            [(ngModel)]="adminSecret"
+            name="adminSecret"
+            [required]="role === 'ADMIN'"
+            #adminSecretModel="ngModel"
+          />
+          <mat-hint>Required for admin registration</mat-hint>
+          <mat-error *ngIf="adminSecretModel.touched && adminSecretModel.errors?.['required']">
+            Admin secret is required
+          </mat-error>
+        </mat-form-field>
+
+        <button
+          mat-raised-button
+          color="primary"
+          type="submit"
+          class="full-width login-btn"
+          [disabled]="loading || registerForm.invalid || (role === 'ADMIN' && !adminSecret.trim())"
+        >
+          {{ loading ? 'Registering...' : 'Register' }}
+        </button>
+      </form>
+    </mat-card-content>
+
+    <mat-card-actions>
+      <p class="register-link">Already have an account? <a routerLink="/login">Sign in</a></p>
+    </mat-card-actions>
+  </mat-card>
+</div>
