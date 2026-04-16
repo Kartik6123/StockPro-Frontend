@@ -1,0 +1,68 @@
+<div class="login-wrapper">
+  <mat-card class="login-card">
+    <mat-card-header>
+      <div class="login-header">
+        <h1>StockPro</h1>
+        <p>Inventory Management System</p>
+      </div>
+    </mat-card-header>
+
+    <mat-card-content>
+      <div class="error-banner" *ngIf="error">{{ error }}</div>
+
+      <form #loginForm="ngForm" (ngSubmit)="onSubmit(loginForm)" novalidate>
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Email</mat-label>
+          <input
+            matInput
+            type="email"
+            [(ngModel)]="email"
+            name="email"
+            required
+            email
+            placeholder="admin@stockpro.com"
+            #emailModel="ngModel"
+          />
+          <mat-icon matSuffix>email</mat-icon>
+          <mat-error *ngIf="emailModel.touched && emailModel.errors?.['required']">
+            Email is required
+          </mat-error>
+          <mat-error *ngIf="emailModel.touched && emailModel.errors?.['email']">
+            Enter a valid email address
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Password</mat-label>
+          <input
+            matInput
+            [type]="hidePassword ? 'password' : 'text'"
+            [(ngModel)]="password"
+            name="password"
+            required
+            minlength="6"
+            #passwordModel="ngModel"
+          />
+          <button mat-icon-button matSuffix type="button" (click)="hidePassword = !hidePassword">
+            <mat-icon>{{ hidePassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+          </button>
+          <mat-error *ngIf="passwordModel.touched && passwordModel.errors?.['required']">
+            Password is required
+          </mat-error>
+          <mat-error *ngIf="passwordModel.touched && passwordModel.errors?.['minlength']">
+            Password must be at least 6 characters
+          </mat-error>
+        </mat-form-field>
+
+        <button mat-raised-button color="primary" type="submit" class="full-width login-btn" [disabled]="loading || loginForm.invalid">
+          <mat-spinner diameter="20" *ngIf="loading"></mat-spinner>
+          <span *ngIf="!loading">Sign In</span>
+        </button>
+      </form>
+    </mat-card-content>
+
+    <mat-card-actions>
+      <p class="register-link">Don't have an account? <a routerLink="/register">Register</a></p>
+    </mat-card-actions>
+  </mat-card>
+</div>
